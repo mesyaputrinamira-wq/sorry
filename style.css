@@ -1,0 +1,369 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================
+   VIDEO BACKGROUND
+========================= */
+
+#bgVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    z-index:-3;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(4px);
+    z-index:-2;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+#loader{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:20px;
+    z-index:9999;
+    transition:.8s;
+}
+
+.loader-heart{
+    font-size:70px;
+    color:#ff4d6d;
+    animation:pulse 1s infinite;
+}
+
+#loader h2{
+    font-weight:400;
+    color:white;
+}
+
+/* =========================
+   OPENING
+========================= */
+
+#opening{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    max-width:850px;
+}
+
+.hero h3{
+    color:#cccccc;
+    font-weight:300;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:72px;
+    margin-bottom:25px;
+}
+
+#typing{
+    font-size:20px;
+    line-height:36px;
+    color:#e5e5e5;
+    min-height:110px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:18px;
+    color:white;
+    background:linear-gradient(135deg,#4f46e5,#9333ea);
+    transition:.35s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 0 35px rgba(124,58,237,.7);
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:80px 20px;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass{
+
+    width:90%;
+    max-width:900px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:50px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+.glass h2{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    font-size:38px;
+
+}
+
+.glass p{
+
+    line-height:38px;
+
+    font-size:19px;
+
+    color:#efefef;
+
+    text-align:center;
+
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown h2{
+
+    margin-bottom:40px;
+
+    font-size:42px;
+
+}
+
+#timer{
+
+    display:flex;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+#timer div{
+
+    width:140px;
+
+    height:140px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+#timer span{
+
+    font-size:45px;
+
+    font-weight:700;
+
+}
+
+.small{
+
+    margin-top:40px;
+
+    color:#cccccc;
+
+}
+.hidden{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.heart{
+    position:fixed;
+    bottom:-40px;
+    color:#ff4d6d;
+    animation:float linear forwards;
+    pointer-events:none;
+    z-index:999;
+}
+
+/* ==========================
+   GALERI FOTO
+========================== */
+
+.gallery{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.gallery h2{
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+.photos{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+}
+
+.photos img{
+    width:100%;
+    aspect-ratio:1/1;      /* Semua foto memiliki rasio yang sama */
+    object-fit:cover;      /* Memotong bagian foto agar proporsional */
+    object-position:center;/* Fokus di tengah foto */
+
+    border-radius:20px;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    transition:.4s ease;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.photos img:hover{
+    transform:scale(1.05);
+    box-shadow:0 20px 45px rgba(124,58,237,.5);
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.25);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:42px;
+}
+
+.glass{
+    padding:30px;
+}
+
+.glass p{
+    font-size:16px;
+    line-height:30px;
+}
+
+#timer div{
+    width:90px;
+    height:90px;
+}
+
+#timer span{
+    font-size:30px;
+}
+
+}
